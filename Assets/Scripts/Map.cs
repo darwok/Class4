@@ -33,12 +33,14 @@ public class Map : MonoBehaviour
                 grid[x,y] = Instantiate(_tile, new Vector3(x,0,y), Quaternion.identity).GetComponent<Tile>();
                 grid[x,y].Init(x,y);
                 float r = Random.Range(0.0f, 1.0f);
-                if(r < 0.2f)
+                if (r < 0.2f)
                 {
                     grid[x,y].type = Tile.TileType.wall;
                 }
+                else if (r > 0.21f && r < 0.4f)
+                    grid[x,y].type = Tile.TileType.woods;
                 else
-                grid[x,y].type = Tile.TileType.plane;
+                    grid[x,y].type = Tile.TileType.plane;
             }
         }
 

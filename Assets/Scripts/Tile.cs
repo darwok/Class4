@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Tile : MonoBehaviour
 {
@@ -6,7 +7,8 @@ public class Tile : MonoBehaviour
     public enum TileType
     {
 	    plane,
-	    wall
+	    wall,
+        woods
     }
 
     private int x;
@@ -15,6 +17,14 @@ public class Tile : MonoBehaviour
     private Color c;
     private TileType tiletype;
 
+    public Text costText;
+
+    public int gCost;
+    public Text gCostText;
+    public Text hCostText;
+    public int hCost;
+    public int fCost{get{return gCost+hCost;}}
+
     public void Init(int x, int y)
     {
         this.x = x;
@@ -22,7 +32,10 @@ public class Tile : MonoBehaviour
         name = "Tile: " +x+ " , " +y;
         type = TileType.plane;
         GetComponent<Renderer>().material.color = c;
+        costText = GetComponentInChildren<Text>();
     }
+
+    public string cost {get => costText.text; set => costText.text = value;}
 
     public Color selected
     {
@@ -46,6 +59,26 @@ public class Tile : MonoBehaviour
                     c = Color.black;
                     GetComponent<Renderer>().material.color = c;
                     break;
+                case TileType.woods:
+                    c = Color.cyan;
+                    GetComponent<Renderer>().material.color = c;
+                    break;
+            }
+        }
+    }
+
+    public int _cost 
+    {
+        get
+        {
+            switch(tiletype)
+            {
+                case TileType.plane:
+                    return 1;
+                case TileType.woods:
+                    return 4;
+                default:
+                    return 0;
             }
         }
     }

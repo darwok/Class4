@@ -196,7 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8eb2d09395c33fb43985497dddff5911, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentAlgorithm: 1
+  currentAlgorithm: 4
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
